@@ -1,10 +1,10 @@
-import psutil, sys, time, os
+import psutil, sys, time, subprocess
 from datetime import datetime
 
 
 while True:
     try:
-        os.system("clear")
+        subprocess.run(["clear"], check=False)
         memory = psutil.virtual_memory()
         disk_usage = psutil.disk_usage("/")
 
