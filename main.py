@@ -25,4 +25,5 @@ while True:
         time.sleep(1)
     except KeyboardInterrupt:
         print("\nExit")
+        subprocess.run(["clear"], check=False)
         sys.exit(130)
