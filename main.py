@@ -2,11 +2,16 @@ import psutil, sys, time, subprocess
 from datetime import datetime
 
 
+def get_system_info():
+    memory = psutil.virtual_memory()
+    disk_usage = psutil.disk_usage("/")
+    return memory, disk_usage
+
+
 while True:
     try:
         subprocess.run(["clear"], check=False)
-        memory = psutil.virtual_memory()
-        disk_usage = psutil.disk_usage("/")
+        memory, disk_usage = get_system_info()
 
         print("---------- tm ----------")
         print(f"CPU Usage: {psutil.cpu_percent()}%")
