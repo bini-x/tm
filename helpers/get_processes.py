@@ -7,4 +7,5 @@ def get_processes():
         processes.append(
             (proc.pid, proc.name(), proc.cpu_percent(), proc.memory_percent())
         )
-    return processes
+    processes = sorted(processes, key=lambda process: process[2], reverse=True)
+    return processes[:15]
